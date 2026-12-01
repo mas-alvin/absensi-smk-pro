@@ -36,8 +36,9 @@ class KebijakanController extends Controller
     public function aturan(): View
     {
         $rules = [
-            ['code' => 'RULE-SISWA-PUTRA', 'target' => 'Siswa • Kampus Putra', 'late_after' => '06:45 WIB', 'grace' => '10 Menit', 'absent_after' => '09:00 WIB', 'checkout' => 'Wajib Tap Pulang', 'status' => 'ACTIVE'],
-            ['code' => 'RULE-SISWA-PUTRI', 'target' => 'Siswa • Kampus Putri', 'late_after' => '06:45 WIB', 'grace' => '10 Menit', 'absent_after' => '09:00 WIB', 'checkout' => 'Wajib Tap Pulang', 'status' => 'ACTIVE'],
+            ['code' => 'RULE-SISWA-PUTRA', 'target' => 'Siswa Reguler • Kampus Putra', 'late_after' => '06:45 WIB', 'grace' => '10 Menit', 'absent_after' => '09:00 WIB', 'checkout' => 'Wajib Tap Pulang', 'status' => 'ACTIVE'],
+            ['code' => 'RULE-SISWA-PUTRI', 'target' => 'Siswa Reguler • Kampus Putri', 'late_after' => '06:45 WIB', 'grace' => '10 Menit', 'absent_after' => '09:00 WIB', 'checkout' => 'Wajib Tap Pulang', 'status' => 'ACTIVE'],
+            ['code' => 'RULE-KOS-ASRAMA', 'target' => 'Anak Kos & Asrama (Jam Malam)', 'late_after' => '21:00 WIB', 'grace' => '15 Menit', 'absent_after' => '22:00 WIB', 'checkout' => 'Tap Gerbang Asrama/Kos', 'status' => 'ACTIVE'],
             ['code' => 'RULE-GURU-ALL', 'target' => 'Guru & Pengajar (Per Penugasan)', 'late_after' => '07:00 WIB', 'grace' => '15 Menit', 'absent_after' => '10:00 WIB', 'checkout' => 'Wajib Tap Pulang', 'status' => 'ACTIVE'],
             ['code' => 'RULE-STAF-OPS', 'target' => 'Staf & Karyawan TU', 'late_after' => '07:30 WIB', 'grace' => '10 Menit', 'absent_after' => '10:30 WIB', 'checkout' => 'Wajib Tap Pulang', 'status' => 'ACTIVE'],
         ];

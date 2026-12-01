@@ -155,20 +155,53 @@ function initSearchPalette() {
     });
 }
 
-function initModals() {
-    document.querySelectorAll('[data-modal-open]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const targetId = btn.getAttribute('data-modal-open');
-            const modal = document.getElementById(targetId);
-            modal?.classList.remove('hidden');
-        });
-    });
+function showToast(message) {
+    let container = document.getElementById('absensi-toast');
+    if (!container) {
+        container = document.createElement('div');
+        container.id = 'absensi-toast';
+        container.className = 'fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg bg-slate-900 text-white text-xs font-semibold shadow-xl flex items-center gap-2 transition-all duration-200';
+        document.body.appendChild(container);
+    }
+    container.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${escapeHtml(message)}</span>`;
+    container.classList.remove('hidden', 'opacity-0');
+    clearTimeout(container._timer);
+    container._timer = setTimeout(() => {
+        container.classList.add('hidden');
+    }, 3000);
+}
 
-    document.querySelectorAll('[data-modal-close]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const modal = btn.closest('[data-modal]');
+function initModals() {
+    document.addEventListener('click', (e) => {
+        const openBtn = e.target.closest('[data-modal-open]');
+        if (openBtn) {
+            const targetId = openBtn.getAttribute('data-modal-open');
+            const modal = document.getElementById(targetId);
+            if (modal) {
+                const nameVal = openBtn.getAttribute('data-row-name');
+                const metaVal = openBtn.getAttribute('data-row-meta');
+                const actionVal = openBtn.getAttribute('data-row-action');
+                const nameTarget = modal.querySelector('[data-modal-name]');
+                const metaTarget = modal.querySelector('[data-modal-meta]');
+                const actionTarget = modal.querySelector('[data-modal-action]');
+                if (nameTarget && nameVal) nameTarget.textContent = nameVal;
+                if (metaTarget && metaVal) metaTarget.textContent = metaVal;
+                if (actionTarget && actionVal) actionTarget.textContent = actionVal;
+                modal.classList.remove('hidden');
+            }
+            return;
+        }
+
+        const toastBtn = e.target.closest('[data-toast]');
+        if (toastBtn) {
+            showToast(toastBtn.getAttribute('data-toast'));
+        }
+
+        const closeBtn = e.target.closest('[data-modal-close]');
+        if (closeBtn) {
+            const modal = closeBtn.closest('[data-modal]');
             modal?.classList.add('hidden');
-        });
+        }
     });
 }
 
@@ -212,6 +245,16 @@ function campusBadge(campus) {
     return `<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold border ${cls}">${escapeHtml(campus)}</span>`;
 }
 
+function residenceBadge(type) {
+    if (type === 'Anak Kos') {
+        return '<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">Anak Kos</span>';
+    }
+    if (type === 'Asrama') {
+        return '<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Asrama</span>';
+    }
+    return '<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">Reguler</span>';
+}
+
 const rowRenderers = {
     siswa(row) {
         return `<tr class="hover:bg-slate-50/70 transition-colors">
@@ -220,12 +263,22 @@ const rowRenderers = {
                 <div class="text-[11px] text-slate-400 font-mono">${escapeHtml(row.nis)} • ${escapeHtml(row.class_name)}</div>
             </td>
             <td class="px-5 py-3">${campusBadge(row.campus)}</td>
+            <td class="px-5 py-3">
+                <div>${residenceBadge(row.residence_type || 'Reguler')}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(row.residence_detail || '-')}</div>
+            </td>
             <td class="px-5 py-3 font-mono text-slate-700">${escapeHtml(row.tap_in)}</td>
             <td class="px-5 py-3 font-mono text-slate-500">${escapeHtml(row.tap_out)}</td>
             <td class="px-5 py-3">${badgeStatus(row.status)}</td>
             <td class="px-5 py-3 text-[11px] text-slate-500">${escapeHtml(row.verification)}</td>
             <td class="px-5 py-3 text-right">
-                <button type="button" class="text-emerald-600 hover:text-emerald-700 font-semibold text-xs cursor-pointer">Verifikasi</button>
+                <button type="button"
+                        data-modal-open="modal-verifikasi-siswa"
+                        data-row-name="${escapeHtml(row.name)}"
+                        data-row-meta="${escapeHtml(row.nis)} • ${escapeHtml(row.class_name)} • ${escapeHtml(row.residence_detail || '')}"
+                        class="text-emerald-600 hover:text-emerald-700 font-semibold text-xs cursor-pointer">
+                    Verifikasi
+                </button>
             </td>
         </tr>`;
     },
@@ -240,11 +293,21 @@ const rowRenderers = {
             <td class="px-5 py-3 font-mono text-slate-700">${escapeHtml(row.tap_in)}</td>
             <td class="px-5 py-3 font-mono text-slate-500">${escapeHtml(row.tap_out)}</td>
             <td class="px-5 py-3">${badgeStatus(row.status)}</td>
+            <td class="px-5 py-3 text-right">
+                <button type="button"
+                        data-modal-open="modal-koreksi-guru"
+                        data-row-name="${escapeHtml(row.name)}"
+                        data-row-meta="${escapeHtml(row.assignment_code)} • ${escapeHtml(row.campus)}"
+                        class="text-emerald-600 hover:text-emerald-700 font-semibold text-xs cursor-pointer">
+                    Koreksi
+                </button>
+            </td>
         </tr>`;
     },
     kartu(row) {
         const typeCls = row.person_type === 'STUDENT' ? 'bg-emerald-50 text-emerald-700' : (row.person_type === 'TEACHER' ? 'bg-blue-50 text-blue-700' : 'bg-slate-100 text-slate-700');
         const typeLabel = row.person_type === 'STUDENT' ? 'Siswa' : (row.person_type === 'TEACHER' ? 'Guru' : 'Staf');
+        const actionText = row.status === 'ACTIVE' ? 'Blokir Kartu' : 'Terbitkan Baru';
         return `<tr class="hover:bg-slate-50/70 transition-colors">
             <td class="px-5 py-3 font-mono font-bold text-slate-800">${escapeHtml(row.uid)}</td>
             <td class="px-5 py-3">
@@ -256,8 +319,13 @@ const rowRenderers = {
             <td class="px-5 py-3 text-slate-600">${escapeHtml(row.issued_at)}</td>
             <td class="px-5 py-3">${badgeStatus(row.status)}</td>
             <td class="px-5 py-3 text-right">
-                <button type="button" class="text-xs font-semibold ${row.status === 'ACTIVE' ? 'text-rose-600 hover:text-rose-700' : 'text-emerald-600 hover:text-emerald-700'} cursor-pointer">
-                    ${row.status === 'ACTIVE' ? 'Blokir Kartu' : 'Terbitkan Baru'}
+                <button type="button"
+                        data-modal-open="modal-kartu-aksi"
+                        data-row-name="${escapeHtml(row.owner_name)}"
+                        data-row-meta="UID: ${escapeHtml(row.uid)} (${escapeHtml(row.person_number)})"
+                        data-row-action="${escapeHtml(actionText)}"
+                        class="text-xs font-semibold ${row.status === 'ACTIVE' ? 'text-rose-600 hover:text-rose-700' : 'text-emerald-600 hover:text-emerald-700'} cursor-pointer">
+                    ${actionText}
                 </button>
             </td>
         </tr>`;
@@ -279,8 +347,8 @@ const rowRenderers = {
             <td class="px-5 py-3">${badgeStatus(row.status)}</td>
             <td class="px-5 py-3 text-right whitespace-nowrap">
                 ${row.status === 'SUBMITTED'
-                    ? '<button type="button" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-[11px] font-semibold mr-1 cursor-pointer">Setujui</button><button type="button" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded text-[11px] font-semibold cursor-pointer">Tolak</button>'
-                    : '<span class="text-[11px] text-slate-400">Tercatat</span>'}
+                    ? `<button type="button" data-modal-open="modal-approval-izin" data-row-name="${escapeHtml(row.person_name)}" data-row-meta="${escapeHtml(row.title)}" data-row-action="Setujui Izin" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-[11px] font-semibold mr-1 cursor-pointer">Setujui</button><button type="button" data-modal-open="modal-approval-izin" data-row-name="${escapeHtml(row.person_name)}" data-row-meta="${escapeHtml(row.title)}" data-row-action="Tolak Izin" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded text-[11px] font-semibold cursor-pointer">Tolak</button>`
+                    : `<button type="button" data-modal-open="modal-approval-izin" data-row-name="${escapeHtml(row.person_name)}" data-row-meta="${escapeHtml(row.title)}" data-row-action="Detail Izin" class="text-xs font-semibold text-slate-500 hover:text-slate-700 cursor-pointer">Detail</button>`}
             </td>
         </tr>`;
     },
@@ -307,6 +375,15 @@ const rowRenderers = {
             <td class="px-5 py-3 font-mono text-rose-600 font-semibold">${escapeHtml(row.absent_after)}</td>
             <td class="px-5 py-3">${escapeHtml(row.checkout)}</td>
             <td class="px-5 py-3">${badgeStatus(row.status)}</td>
+            <td class="px-5 py-3 text-right">
+                <button type="button"
+                        data-modal-open="modal-aturan-jam"
+                        data-row-name="${escapeHtml(row.code)}"
+                        data-row-meta="${escapeHtml(row.target)}"
+                        class="text-emerald-600 hover:text-emerald-700 font-semibold text-xs cursor-pointer">
+                    Edit
+                </button>
+            </td>
         </tr>`;
     }
 };

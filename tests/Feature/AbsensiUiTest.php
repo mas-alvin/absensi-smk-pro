@@ -127,4 +127,38 @@ class AbsensiUiTest extends TestCase
             $this->assertStringNotContainsString('border-b border-slate-200 flex items-center gap-1 overflow-x-auto', $mainMatch[0]);
         }
     }
+
+    public function test_attendance_and_kos_modals_and_rules_render_cleanly(): void
+    {
+        $this->get('/siswa')
+            ->assertStatus(200)
+            ->assertSee('modal-verifikasi-siswa')
+            ->assertSee('modal-absen-kos')
+            ->assertSee('Anak Kos');
+
+        $this->get('/guru')
+            ->assertStatus(200)
+            ->assertSee('modal-koreksi-guru');
+
+        $this->get('/rfid/gate')
+            ->assertStatus(200)
+            ->assertSee('modal-device-gate');
+
+        $this->get('/rfid/kartu')
+            ->assertStatus(200)
+            ->assertSee('modal-kartu-aksi');
+
+        $this->get('/perizinan')
+            ->assertStatus(200)
+            ->assertSee('modal-approval-izin');
+
+        $this->get('/aturan')
+            ->assertStatus(200)
+            ->assertSee('RULE-KOS-ASRAMA')
+            ->assertSee('modal-aturan-jam');
+
+        $this->get('/integrasi')
+            ->assertStatus(200)
+            ->assertSee('modal-sync-manual');
+    }
 }

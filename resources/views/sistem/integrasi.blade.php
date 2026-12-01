@@ -10,7 +10,7 @@
             variant="list"
             title="Sinkronisasi & API"
             description="Koneksi REST API dan sinkronisasi data antara SMK Absensi, SMK Data Center, dan SMK Akademik."
-            :primaryAction="['label' => 'Sinkronisasi Manual', 'onClick' => '']"
+            :primaryAction="['label' => 'Sinkronisasi Manual', 'modal' => 'modal-sync-manual']"
             :secondaryActions="[
                 ['label' => 'Audit Log & Koreksi', 'href' => route('audit.index')],
             ]"
@@ -54,6 +54,44 @@
                     <p class="font-mono font-bold text-purple-700">GET /api/v1/attendances/daily-status</p>
                     <p class="text-slate-600 mt-1">Status hadir/terlambat/izin hari berjalan bagi widget dashboard utama Data Center.</p>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Sinkronisasi Manual -->
+    <div id="modal-sync-manual" data-modal class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div data-modal-close class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+        <div class="relative z-10 w-full max-w-md bg-white rounded-xl border border-slate-200 shadow-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-bold text-sm text-slate-800">Sinkronisasi Manual Layanan Terhubung</h3>
+                <button type="button" data-modal-close class="text-slate-400 hover:text-slate-600 cursor-pointer">✕</button>
+            </div>
+            <div class="p-4 space-y-2.5 text-xs">
+                <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                    <input type="checkbox" checked class="mt-0.5 rounded border-slate-300 text-emerald-600">
+                    <div>
+                        <p class="font-semibold text-slate-800">Data Santri, Siswa &amp; Anak Kos (SMK Data Center)</p>
+                        <p class="text-[11px] text-slate-500">Perbarui domisili asrama/kos, rombel, dan status civitas aktif.</p>
+                    </div>
+                </label>
+                <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                    <input type="checkbox" checked class="mt-0.5 rounded border-slate-300 text-emerald-600">
+                    <div>
+                        <p class="font-semibold text-slate-800">Jadwal &amp; Kalender Libur (SMK Akademik)</p>
+                        <p class="text-[11px] text-slate-500">Tarik hari efektif sekolah dan jadwal KBM guru.</p>
+                    </div>
+                </label>
+                <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                    <input type="checkbox" checked class="mt-0.5 rounded border-slate-300 text-emerald-600">
+                    <div>
+                        <p class="font-semibold text-slate-800">Push Batch Rekap Kehadiran</p>
+                        <p class="text-[11px] text-slate-500">Kirim status hadir harian ke dashboard akademik &amp; data center.</p>
+                    </div>
+                </label>
+            </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+                <button type="button" data-modal-close class="px-3 py-1.5 border border-slate-200 bg-white rounded-md text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
+                <button type="button" data-modal-close data-toast="Sinkronisasi manual ke Data Center &amp; Akademik berhasil dijadwalkan." class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-xs font-semibold cursor-pointer">Jalankan Sinkronisasi</button>
             </div>
         </div>
     </div>

@@ -92,7 +92,43 @@
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
                 <button type="button" data-modal-close class="px-3 py-1.5 border border-slate-200 bg-white rounded-md text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
-                <button type="button" data-modal-close class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-xs font-semibold cursor-pointer">Aktifkan Kartu</button>
+                <button type="button" data-modal-close data-toast="Kartu RFID berhasil dipasangkan ke data civitas." class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-xs font-semibold cursor-pointer">Aktifkan Kartu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Blokir / Ganti Kartu RFID -->
+    <div id="modal-kartu-aksi" data-modal class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div data-modal-close class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+        <div class="relative z-10 w-full max-w-md bg-white rounded-xl border border-slate-200 shadow-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-sm text-slate-800"><span data-modal-action>Kelola Kartu</span> RFID</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5"><span data-modal-name class="font-semibold text-slate-700">-</span> &bull; <span data-modal-meta class="font-mono">-</span></p>
+                </div>
+                <button type="button" data-modal-close class="text-slate-400 hover:text-slate-600 cursor-pointer">✕</button>
+            </div>
+            <div class="p-4 space-y-3 text-xs">
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Tindakan Status Kartu</label>
+                    <select class="w-full border border-slate-200 rounded-md px-3 py-2 focus:outline-hidden focus:ring-2 focus:ring-emerald-500">
+                        <option value="BLOCKED">Blokir Permanen (Kartu Hilang / Rusak)</option>
+                        <option value="REISSUE">Terbitkan UID Pengganti (Pertahankan Histori)</option>
+                        <option value="ACTIVE">Aktifkan Kembali Kartu</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">UID Kartu Pengganti (Opsional)</label>
+                    <input type="text" placeholder="Scan kartu baru jika langsung diganti..." class="w-full border border-slate-200 rounded-md px-3 py-2 font-mono focus:outline-hidden focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Catatan Petugas</label>
+                    <textarea rows="2" placeholder="Alasan pemblokiran atau penerbitan ulang..." class="w-full border border-slate-200 rounded-md px-3 py-2 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"></textarea>
+                </div>
+            </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+                <button type="button" data-modal-close class="px-3 py-1.5 border border-slate-200 bg-white rounded-md text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
+                <button type="button" data-modal-close data-toast="Perubahan status kartu RFID berhasil disimpan." class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-xs font-semibold cursor-pointer">Konfirmasi</button>
             </div>
         </div>
     </div>

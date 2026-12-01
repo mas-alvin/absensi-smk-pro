@@ -13,6 +13,7 @@
             :primaryAction="['label' => 'Tap Manual Satpam', 'modal' => 'modal-manual-tap']"
             :secondaryActions="[
                 ['label' => 'Simulasikan Tap Kartu', 'sim' => true],
+                ['label' => 'Tambah Terminal Gate', 'modal' => 'modal-device-gate'],
                 ['label' => 'Kartu Pintar RFID', 'href' => route('rfid.kartu')],
             ]"
         />
@@ -88,6 +89,7 @@
                         <select class="w-full border border-slate-200 rounded-md px-3 py-2">
                             <option>Gerbang Utama Putra</option>
                             <option>Gerbang Utama Putri</option>
+                            <option>Pos Asrama &amp; Kos Mitra</option>
                         </select>
                     </div>
                     <div>
@@ -105,7 +107,56 @@
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
                 <button type="button" data-modal-close class="px-3 py-1.5 border border-slate-200 bg-white rounded-md text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
-                <button type="button" data-modal-close class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-xs font-semibold cursor-pointer">Catat Event Manual</button>
+                <button type="button" data-modal-close data-toast="Event tap manual satpam berhasil ditambahkan ke log." class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-xs font-semibold cursor-pointer">Catat Event Manual</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Terminal Gate -->
+    <div id="modal-device-gate" data-modal class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div data-modal-close class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+        <div class="relative z-10 w-full max-w-md bg-white rounded-xl border border-slate-200 shadow-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-bold text-sm text-slate-800">Registrasi Terminal Gate RFID</h3>
+                <button type="button" data-modal-close class="text-slate-400 hover:text-slate-600 cursor-pointer">✕</button>
+            </div>
+            <div class="p-4 space-y-3 text-xs">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Kode Terminal</label>
+                        <input type="text" placeholder="GATE-ASRAMA-01" class="w-full border border-slate-200 rounded-md px-3 py-2 font-mono">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Zona / Kampus</label>
+                        <select class="w-full border border-slate-200 rounded-md px-3 py-2">
+                            <option>Kampus Putra</option>
+                            <option>Kampus Putri</option>
+                            <option>Asrama &amp; Kos Mitra</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Nama Terminal Gerbang</label>
+                    <input type="text" placeholder="Contoh: Reader Pos Asrama Putra" class="w-full border border-slate-200 rounded-md px-3 py-2">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">IP Endpoint Reader</label>
+                        <input type="text" placeholder="192.168.10.25" class="w-full border border-slate-200 rounded-md px-3 py-2 font-mono">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Mode Arah</label>
+                        <select class="w-full border border-slate-200 rounded-md px-3 py-2">
+                            <option>CHECK_IN / CHECK_OUT</option>
+                            <option>CHECK_IN ONLY</option>
+                            <option>CURFEW_CHECK (Jam Malam Kos)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+                <button type="button" data-modal-close class="px-3 py-1.5 border border-slate-200 bg-white rounded-md text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
+                <button type="button" data-modal-close data-toast="Terminal gate RFID baru berhasil didaftarkan." class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-xs font-semibold cursor-pointer">Simpan Terminal</button>
             </div>
         </div>
     </div>

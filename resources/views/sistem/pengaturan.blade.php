@@ -10,7 +10,7 @@
             variant="form"
             title="Pengaturan"
             description="Konfigurasi identitas aplikasi, jeda anti-duplikat tap RFID, dan worker evaluasi cutoff harian."
-            :primaryAction="['label' => 'Simpan Konfigurasi', 'onClick' => '']"
+            :primaryAction="['label' => 'Simpan Konfigurasi', 'toast' => 'Konfigurasi operasional gate &amp; debounce berhasil disimpan.']"
             :secondaryActions="[
                 ['label' => 'Sinkronisasi & API', 'href' => route('integrasi.index')],
             ]"
@@ -38,7 +38,7 @@
                     </div>
                 </div>
                 <div class="pt-2 flex justify-end">
-                    <button type="button" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md font-semibold cursor-pointer">
+                    <button type="button" data-toast="Konfigurasi operasional gate &amp; debounce berhasil disimpan." class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md font-semibold cursor-pointer">
                         Simpan Konfigurasi
                     </button>
                 </div>

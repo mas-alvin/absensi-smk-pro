@@ -80,37 +80,91 @@
                 <button type="button" data-modal-close class="text-slate-400 hover:text-slate-600 cursor-pointer">✕</button>
             </div>
             <div class="p-4 space-y-3 text-xs">
-                <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Civitas (Siswa / Guru / Staf)</label>
-                    <input type="text" placeholder="Cari nama atau NIS/NIP..." class="w-full border border-slate-200 rounded-md px-3 py-2">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Kategori Pemohon</label>
+                        <select class="w-full border border-slate-200 rounded-md px-3 py-2">
+                            <option value="Siswa Reguler">Siswa Reguler</option>
+                            <option value="Anak Kos & Asrama">Anak Kos &amp; Asrama</option>
+                            <option value="Guru / Staf">Guru &amp; Staf</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Nama / NIS / NIP</label>
+                        <input type="text" placeholder="Cari nama..." class="w-full border border-slate-200 rounded-md px-3 py-2">
+                    </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block font-semibold text-slate-700 mb-1">Jenis Izin</label>
                         <select class="w-full border border-slate-200 rounded-md px-3 py-2">
                             <option value="SICK">Sakit (SICK)</option>
-                            <option value="LEAVE">Izin Pribadi (LEAVE)</option>
-                            <option value="OFFICIAL_DUTY">Tugas Luar</option>
+                            <option value="LEAVE">Izin Pribadi / Keluarga</option>
+                            <option value="CURFEW_LEAVE">Izin Keluar / Pulang Anak Kos</option>
+                            <option value="OFFICIAL_DUTY">Tugas Luar / LKS</option>
                             <option value="DISPENSATION">Dispensasi Kampus</option>
                         </select>
                     </div>
                     <div>
                         <label class="block font-semibold text-slate-700 mb-1">Efek Target</label>
                         <select class="w-full border border-slate-200 rounded-md px-3 py-2">
-                            <option value="EXCUSE_GATE">EXCUSE_GATE</option>
-                            <option value="EXCUSE_ASSIGNMENT">EXCUSE_ASSIGNMENT</option>
+                            <option value="EXCUSE_GATE">EXCUSE_GATE (Gerbang Sekolah)</option>
+                            <option value="EXCUSE_DORM">EXCUSE_DORM (Jam Malam Kos/Asrama)</option>
+                            <option value="EXCUSE_ASSIGNMENT">EXCUSE_ASSIGNMENT (Guru)</option>
                             <option value="REPLACE_ATTENDANCE">REPLACE_ATTENDANCE</option>
                         </select>
                     </div>
                 </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Berlaku Dari</label>
+                        <input type="datetime-local" class="w-full border border-slate-200 rounded-md px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Sampai Dengan</label>
+                        <input type="datetime-local" class="w-full border border-slate-200 rounded-md px-3 py-2">
+                    </div>
+                </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Alasan &amp; Keterangan</label>
-                    <textarea rows="2" placeholder="Lampirkan keterangan resmi..." class="w-full border border-slate-200 rounded-md px-3 py-2"></textarea>
+                    <label class="block font-semibold text-slate-700 mb-1">Alasan &amp; Lampiran Bukti (Opsional)</label>
+                    <textarea rows="2" placeholder="Lampirkan keterangan resmi atau nomor kontak wali..." class="w-full border border-slate-200 rounded-md px-3 py-2 mb-2"></textarea>
+                    <input type="file" class="block w-full text-[11px] text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-[11px] file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200">
                 </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
                 <button type="button" data-modal-close class="px-3 py-1.5 border border-slate-200 bg-white rounded-md text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
-                <button type="button" data-modal-close class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-xs font-semibold cursor-pointer">Kirim Pengajuan</button>
+                <button type="button" data-modal-close data-toast="Pengajuan izin berhasil dikirim ke antrean persetujuan." class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-xs font-semibold cursor-pointer">Kirim Pengajuan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Persetujuan / Detail Izin -->
+    <div id="modal-approval-izin" data-modal class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div data-modal-close class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+        <div class="relative z-10 w-full max-w-md bg-white rounded-xl border border-slate-200 shadow-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-sm text-slate-800"><span data-modal-action>Proses</span> Pengajuan E-Perizinan</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5"><span data-modal-name class="font-semibold text-slate-700">-</span> &bull; <span data-modal-meta>-</span></p>
+                </div>
+                <button type="button" data-modal-close class="text-slate-400 hover:text-slate-600 cursor-pointer">✕</button>
+            </div>
+            <div class="p-4 space-y-3 text-xs">
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Keputusan Verifikator</label>
+                    <select class="w-full border border-slate-200 rounded-md px-3 py-2 focus:outline-hidden focus:ring-2 focus:ring-emerald-500">
+                        <option value="APPROVED">Setujui (Otomatis Update Status Kehadiran)</option>
+                        <option value="REJECTED">Tolak Pengajuan</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Catatan Persetujuan / Penolakan</label>
+                    <textarea rows="2" placeholder="Catatan akan dikirimkan kepada pemohon & wali pembina..." class="w-full border border-slate-200 rounded-md px-3 py-2 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"></textarea>
+                </div>
+            </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+                <button type="button" data-modal-close class="px-3 py-1.5 border border-slate-200 bg-white rounded-md text-xs font-semibold text-slate-600 cursor-pointer">Tutup</button>
+                <button type="button" data-modal-close data-toast="Keputusan E-Perizinan berhasil disimpan." class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-xs font-semibold cursor-pointer">Simpan Keputusan</button>
             </div>
         </div>
     </div>

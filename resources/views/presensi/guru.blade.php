@@ -10,9 +10,10 @@
             variant="list"
             title="Presensi Guru & Staf"
             description="Evaluasi kehadiran dievaluasi terpisah per penugasan Kampus Putra dan Kampus Putri."
-            :primaryAction="['label' => 'E-Perizinan & Tugas Luar', 'href' => route('izin.index')]"
+            :primaryAction="['label' => 'Input / Koreksi Guru', 'modal' => 'modal-koreksi-guru']"
             :secondaryActions="[
                 ['label' => 'Presensi Siswa', 'href' => route('presensi.siswa')],
+                ['label' => 'E-Perizinan & Tugas Luar', 'href' => route('izin.index')],
             ]"
         />
 
@@ -72,8 +73,65 @@
                     <th class="px-5 py-3">Tap Masuk</th>
                     <th class="px-5 py-3">Tap Keluar</th>
                     <th class="px-5 py-3">Status Evaluasi</th>
+                    <th class="px-5 py-3 text-right">Aksi</th>
                 </tr>
             </x-slot:head>
         </x-datatable>
+    </div>
+
+    <!-- Modal Koreksi Presensi Guru & Staf -->
+    <div id="modal-koreksi-guru" data-modal class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div data-modal-close class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+        <div class="relative z-10 w-full max-w-md bg-white rounded-xl border border-slate-200 shadow-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-sm text-slate-800">Koreksi / Input Presensi Guru &amp; Staf</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5"><span data-modal-name class="font-semibold text-slate-700">Input Baru</span> &bull; <span data-modal-meta>Penugasan Kampus</span></p>
+                </div>
+                <button type="button" data-modal-close class="text-slate-400 hover:text-slate-600 cursor-pointer">✕</button>
+            </div>
+            <div class="p-4 space-y-3 text-xs">
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Pendidik / Tenaga Kependidikan</label>
+                    <input type="text" placeholder="Ketik nama guru atau NIP..." class="w-full border border-slate-200 rounded-md px-3 py-2 focus:outline-hidden focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Lokasi Penugasan</label>
+                        <select class="w-full border border-slate-200 rounded-md px-3 py-2 focus:outline-hidden focus:ring-2 focus:ring-emerald-500">
+                            <option value="Kampus Putra">Kampus Putra</option>
+                            <option value="Kampus Putri">Kampus Putri</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Status Evaluasi</label>
+                        <select class="w-full border border-slate-200 rounded-md px-3 py-2 focus:outline-hidden focus:ring-2 focus:ring-emerald-500">
+                            <option value="PRESENT">Hadir (PRESENT)</option>
+                            <option value="LATE">Terlambat (LATE)</option>
+                            <option value="OFFICIAL_DUTY">Tugas Luar / Dinas</option>
+                            <option value="SICK">Sakit / Izin</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Tap Masuk</label>
+                        <input type="time" value="06:50" class="w-full border border-slate-200 rounded-md px-3 py-2 focus:outline-hidden focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Tap Keluar</label>
+                        <input type="time" value="15:00" class="w-full border border-slate-200 rounded-md px-3 py-2 focus:outline-hidden focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Catatan Kepala Sekolah / Piket</label>
+                    <textarea rows="2" placeholder="Alasan koreksi status penugasan..." class="w-full border border-slate-200 rounded-md px-3 py-2 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"></textarea>
+                </div>
+            </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+                <button type="button" data-modal-close class="px-3 py-1.5 border border-slate-200 bg-white rounded-md text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
+                <button type="button" data-modal-close data-toast="Koreksi presensi guru berhasil dicatat ke audit log." class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-xs font-semibold cursor-pointer">Simpan Koreksi</button>
+            </div>
+        </div>
     </div>
 </x-app-shell>

@@ -58,6 +58,8 @@
                     @else
                         <button type="button"
                                 @if(!empty($firstSecondary['sim'])) data-simulate-tap @endif
+                                @if(!empty($firstSecondary['modal'])) data-modal-open="{{ $firstSecondary['modal'] }}" @endif
+                                @if(!empty($firstSecondary['toast'])) data-toast="{{ $firstSecondary['toast'] }}" @endif
                                 class="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors shadow-2xs cursor-pointer">
                             {{ $firstSecondary['label'] }}
                         </button>
@@ -81,7 +83,11 @@
                                     @if(!empty($firstSecondary['href']))
                                         <a href="{{ $firstSecondary['href'] }}" class="block px-3 py-2 text-slate-700 hover:bg-slate-50">{{ $firstSecondary['label'] }}</a>
                                     @else
-                                        <button type="button" @if(!empty($firstSecondary['sim'])) data-simulate-tap @endif class="w-full text-left px-3 py-2 text-slate-700 hover:bg-slate-50 cursor-pointer">{{ $firstSecondary['label'] }}</button>
+                                        <button type="button"
+                                                @if(!empty($firstSecondary['sim'])) data-simulate-tap @endif
+                                                @if(!empty($firstSecondary['modal'])) data-modal-open="{{ $firstSecondary['modal'] }}" @endif
+                                                @if(!empty($firstSecondary['toast'])) data-toast="{{ $firstSecondary['toast'] }}" @endif
+                                                class="w-full text-left px-3 py-2 text-slate-700 hover:bg-slate-50 cursor-pointer">{{ $firstSecondary['label'] }}</button>
                                     @endif
                                 </div>
                             @endif
@@ -90,7 +96,11 @@
                                 @if(!empty($act['href']))
                                     <a href="{{ $act['href'] }}" class="block px-3 py-2 text-slate-700 hover:bg-slate-50">{{ $act['label'] }}</a>
                                 @else
-                                    <button type="button" class="w-full text-left px-3 py-2 text-slate-700 hover:bg-slate-50 cursor-pointer">{{ $act['label'] }}</button>
+                                    <button type="button"
+                                            @if(!empty($act['sim'])) data-simulate-tap @endif
+                                            @if(!empty($act['modal'])) data-modal-open="{{ $act['modal'] }}" @endif
+                                            @if(!empty($act['toast'])) data-toast="{{ $act['toast'] }}" @endif
+                                            class="w-full text-left px-3 py-2 text-slate-700 hover:bg-slate-50 cursor-pointer">{{ $act['label'] }}</button>
                                 @endif
                             @endforeach
                         </div>
@@ -106,6 +116,7 @@
                     @else
                         <button type="button"
                                 @if(!empty($primaryAction['modal'])) data-modal-open="{{ $primaryAction['modal'] }}" @endif
+                                @if(!empty($primaryAction['toast'])) data-toast="{{ $primaryAction['toast'] }}" @endif
                                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer">
                             {{ $primaryAction['label'] }}
                         </button>
