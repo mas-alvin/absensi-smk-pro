@@ -117,6 +117,24 @@
                         <p class="text-[11px] text-slate-500">Evaluasi terpisah penugasan Kampus Putra &amp; Putri</p>
                     </div>
                 </a>
+                <a href="{{ route('presensi.mapel') }}" data-search-item data-search-close class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-50 text-slate-700 transition-colors">
+                    <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 shrink-0">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253" /></svg>
+                    </span>
+                    <div>
+                        <p class="font-semibold text-slate-800 text-xs">Absensi &amp; Jurnal Mapel</p>
+                        <p class="text-[11px] text-slate-500">Validasi guru per mata pelajaran sinkron tap gerbang</p>
+                    </div>
+                </a>
+                <a href="{{ route('notifikasi.index') }}" data-search-item data-search-close class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-50 text-slate-700 transition-colors">
+                    <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 shrink-0">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+                    </span>
+                    <div>
+                        <p class="font-semibold text-slate-800 text-xs">Notifikasi Wali &amp; Pesan</p>
+                        <p class="text-[11px] text-slate-500">Auto-kirim WhatsApp &amp; Aplikasi Pesan Wali Mandiri</p>
+                    </div>
+                </a>
             </div>
 
             <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">

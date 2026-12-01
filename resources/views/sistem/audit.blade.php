@@ -10,9 +10,6 @@
             variant="list"
             title="Audit Log & Koreksi"
             description="Rekaman permanen perubahan status harian, persetujuan izin, kartu RFID, dan perangkat gerbang."
-            :secondaryActions="[
-                ['label' => 'Presensi Siswa', 'href' => route('presensi.siswa')],
-            ]"
         />
 
         <x-datatable title="Riwayat Audit Sistem Presensi"

@@ -10,10 +10,6 @@
             variant="form"
             title="Pengaturan"
             description="Konfigurasi identitas aplikasi, jeda anti-duplikat tap RFID, dan worker evaluasi cutoff harian."
-            :primaryAction="['label' => 'Simpan Konfigurasi', 'toast' => 'Konfigurasi operasional gate &amp; debounce berhasil disimpan.']"
-            :secondaryActions="[
-                ['label' => 'Sinkronisasi & API', 'href' => route('integrasi.index')],
-            ]"
         />
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">

@@ -1,75 +1,75 @@
 @props([
-    'systemIssue' => null,
-    'breadcrumb' => [],
+'systemIssue' => null,
+'breadcrumb' => [],
 ])
 
 @php
-    $normalizedBreadcrumb = array_values(array_slice($breadcrumb, 0, 4));
-    $crumbCount = count($normalizedBreadcrumb);
+$normalizedBreadcrumb = array_values(array_slice($breadcrumb, 0, 4));
+$crumbCount = count($normalizedBreadcrumb);
 @endphp
 
 <header class="h-14 bg-white border-b border-slate-200/90 px-4 xl:px-6 flex items-center justify-between gap-4 sticky top-0 z-20 shrink-0">
     <!-- Left: Sidebar Toggle & Breadcrumb -->
     <div class="flex items-center gap-3 min-w-0">
         <button data-sidebar-toggle
-                type="button"
-                aria-label="Toggle Sidebar"
-                class="p-2 -ml-1 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
-                title="Lipat / Buka Sidebar">
+            type="button"
+            aria-label="Toggle Sidebar"
+            class="p-2 -ml-1 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+            title="Lipat / Buka Sidebar">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
         </button>
 
         @if($crumbCount > 0)
-            <div class="hidden sm:block h-4 w-px bg-slate-200 shrink-0" aria-hidden="true"></div>
-            <nav aria-label="Breadcrumb" class="flex items-center text-[13px] leading-5 text-slate-500 min-w-0">
-                <ol class="flex items-center gap-1.5 truncate">
-                    @foreach($normalizedBreadcrumb as $idx => $crumb)
-                        @php
-                            $isFirst = $idx === 0;
-                            $isLast = $idx === $crumbCount - 1;
-                            $isMiddle = !$isFirst && !$isLast;
-                        @endphp
+        <div class="hidden sm:block h-4 w-px bg-slate-200 shrink-0" aria-hidden="true"></div>
+        <nav aria-label="Breadcrumb" class="flex items-center text-[13px] leading-5 text-slate-500 min-w-0">
+            <ol class="flex items-center gap-1.5 truncate">
+                @foreach($normalizedBreadcrumb as $idx => $crumb)
+                @php
+                $isFirst = $idx === 0;
+                $isLast = $idx === $crumbCount - 1;
+                $isMiddle = !$isFirst && !$isLast;
+                @endphp
 
-                        @if($idx > 0)
-                            <li class="{{ $isMiddle ? 'hidden sm:inline-flex' : 'inline-flex' }} items-center text-slate-300 shrink-0" aria-hidden="true">
-                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                                </svg>
-                            </li>
-                        @endif
+                @if($idx > 0)
+                <li class="{{ $isMiddle ? 'hidden sm:inline-flex' : 'inline-flex' }} items-center text-slate-300 shrink-0" aria-hidden="true">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </li>
+                @endif
 
-                        <li class="{{ $isMiddle ? 'hidden sm:inline-flex' : 'inline-flex' }} items-center truncate">
-                            @if($isLast)
-                                <span class="font-medium text-slate-900 truncate" aria-current="page">{{ $crumb['label'] }}</span>
-                            @elseif(!empty($crumb['href']))
-                                <a href="{{ $crumb['href'] }}" class="hover:text-emerald-700 transition-colors truncate">{{ $crumb['label'] }}</a>
-                            @else
-                                <span class="text-slate-500 truncate">{{ $crumb['label'] }}</span>
-                            @endif
-                        </li>
-                    @endforeach
-                </ol>
-            </nav>
+                <li class="{{ $isMiddle ? 'hidden sm:inline-flex' : 'inline-flex' }} items-center truncate">
+                    @if($isLast)
+                    <span class="font-medium text-slate-900 truncate" aria-current="page">{{ $crumb['label'] }}</span>
+                    @elseif(!empty($crumb['href']))
+                    <a href="{{ $crumb['href'] }}" class="hover:text-emerald-700 transition-colors truncate">{{ $crumb['label'] }}</a>
+                    @else
+                    <span class="text-slate-500 truncate">{{ $crumb['label'] }}</span>
+                    @endif
+                </li>
+                @endforeach
+            </ol>
+        </nav>
         @endif
     </div>
 
     <!-- Right: System Issue (conditional), Search Icon, Notifications, Global Profile -->
     <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         @if($systemIssue)
-            <div class="flex items-center gap-1.5 px-2.5 py-1 bg-rose-50 border border-rose-200 rounded-md text-rose-700 text-xs font-semibold" title="{{ $systemIssue }}">
-                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
-                <span class="hidden lg:inline">{{ $systemIssue }}</span>
-            </div>
+        <div class="flex items-center gap-1.5 px-2.5 py-1 bg-rose-50 border border-rose-200 rounded-md text-rose-700 text-xs font-semibold" title="{{ $systemIssue }}">
+            <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+            <span class="hidden lg:inline">{{ $systemIssue }}</span>
+        </div>
         @endif
 
         <!-- Search Icon Button (left of notifications) -->
         <button data-search-open
-                type="button"
-                aria-label="Pencarian Global"
-                title="Pencarian Global (Ctrl + K)"
-                class="p-2 rounded-md text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer">
+            type="button"
+            aria-label="Pencarian Global"
+            title="Pencarian Global (Ctrl + K)"
+            class="p-2 rounded-md text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer">
             <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
@@ -78,9 +78,9 @@
         <!-- Notifications -->
         <div data-dropdown class="relative">
             <button data-dropdown-trigger
-                    type="button"
-                    aria-label="Notifikasi"
-                    class="relative p-2 rounded-md text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer">
+                type="button"
+                aria-label="Notifikasi"
+                class="relative p-2 rounded-md text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer">
                 <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                 </svg>
@@ -106,8 +106,8 @@
         <!-- Global Profile -->
         <div data-dropdown class="relative">
             <button data-dropdown-trigger
-                    type="button"
-                    class="flex items-center gap-2 p-1 rounded-md hover:bg-slate-100/80 transition-colors cursor-pointer">
+                type="button"
+                class="flex items-center gap-2 p-1 rounded-md hover:bg-slate-100/80 transition-colors cursor-pointer">
                 <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-semibold text-xs shrink-0">
                     AP
                 </div>

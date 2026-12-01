@@ -4,6 +4,7 @@
     'unit' => '',
     'subtitle' => '',
     'color' => 'blue',
+    'valueSelector' => null,
 ])
 
 @php
@@ -43,7 +44,7 @@ $subtitleColor = match($color) {
             <div class="min-w-0">
                 <p class="text-[11px] font-semibold tracking-wider text-slate-500 uppercase truncate">{{ $title }}</p>
                 <div class="flex items-baseline gap-1.5 mt-0.5">
-                    <span class="text-2xl font-bold text-slate-900 tracking-tight">{{ $value }}</span>
+                    <span @if($valueSelector) data-kpi-{{ $valueSelector }} @endif class="text-2xl font-bold text-slate-900 tracking-tight">{{ $value }}</span>
                     @if($unit)
                         <span class="text-xs text-slate-500 font-medium">{{ $unit }}</span>
                     @endif

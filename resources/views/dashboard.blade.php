@@ -3,18 +3,12 @@
     :breadcrumb="[
         ['label' => 'Beranda', 'href' => route('dashboard')],
         ['label' => 'Dashboard Kehadiran'],
-    ]"
->
+    ]">
     <div class="space-y-6">
         <x-page-header
             variant="hub"
             title="Dashboard Kehadiran"
-            description="Pusat kendali kehadiran fisik gerbang RFID, evaluasi harian siswa dan guru multi-kampus, serta otomasi izin."
-            :primaryAction="['label' => 'Kelola Perizinan (3)', 'href' => route('izin.index')]"
-            :secondaryActions="[
-                ['label' => 'Terminal Gate & Live Tap', 'href' => route('rfid.gate')],
-            ]"
-        />
+            description="Pusat kendali kehadiran fisik gerbang RFID, evaluasi harian siswa dan guru multi-kampus, serta otomasi izin." />
 
         <!-- 4 KPI Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -62,21 +56,21 @@
                 <!-- Interactive Bar Grid -->
                 <div class="grid grid-cols-6 gap-3 sm:gap-5 items-end h-52 pt-6 pb-2 border-b border-slate-100">
                     @foreach($weeklyTrend as $day)
-                        <div data-bar-day class="flex flex-col items-center h-full justify-end gap-2 group">
-                            <div class="w-full flex items-end justify-center gap-1.5 h-36">
-                                <div data-bar-putra
-                                     class="w-4 sm:w-6 bg-blue-600 hover:bg-blue-700 rounded-t transition-all duration-300 relative"
-                                     style="height: {{ $day['putra'] }}%"
-                                     title="Putra {{ $day['day'] }}: {{ $day['putra'] }}%">
-                                </div>
-                                <div data-bar-putri
-                                     class="w-4 sm:w-6 bg-emerald-600 hover:bg-emerald-700 rounded-t transition-all duration-300 relative"
-                                     style="height: {{ $day['putri'] }}%"
-                                     title="Putri {{ $day['day'] }}: {{ $day['putri'] }}%">
-                                </div>
+                    <div data-bar-day class="flex flex-col items-center h-full justify-end gap-2 group">
+                        <div class="w-full flex items-end justify-center gap-1.5 h-36">
+                            <div data-bar-putra
+                                class="w-4 sm:w-6 bg-blue-600 hover:bg-blue-700 rounded-t transition-all duration-300 relative"
+                                style="height: {{ $day['putra'] }}%"
+                                title="Putra {{ $day['day'] }}: {{ $day['putra'] }}%">
                             </div>
-                            <span class="text-[11px] font-semibold text-slate-600">{{ $day['day'] }}</span>
+                            <div data-bar-putri
+                                class="w-4 sm:w-6 bg-emerald-600 hover:bg-emerald-700 rounded-t transition-all duration-300 relative"
+                                style="height: {{ $day['putri'] }}%"
+                                title="Putri {{ $day['day'] }}: {{ $day['putri'] }}%">
+                            </div>
                         </div>
+                        <span class="text-[11px] font-semibold text-slate-600">{{ $day['day'] }}</span>
+                    </div>
                     @endforeach
                 </div>
 
@@ -109,17 +103,17 @@
 
                 <div class="space-y-1.5">
                     @foreach($statusBreakdown as $item)
-                        <button type="button"
-                                data-donut-item
-                                data-val="{{ $item['value'] }}"
-                                data-label="{{ $item['label'] }}"
-                                class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-md hover:bg-slate-50 text-xs transition-colors cursor-pointer">
-                            <span class="flex items-center gap-2 text-slate-700 font-medium">
-                                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: {{ $item['color'] }}"></span>
-                                <span>{{ $item['label'] }}</span>
-                            </span>
-                            <span class="font-bold text-slate-800">{{ $item['value'] }} <span class="text-slate-400 font-normal">({{ $item['percent'] }}%)</span></span>
-                        </button>
+                    <button type="button"
+                        data-donut-item
+                        data-val="{{ $item['value'] }}"
+                        data-label="{{ $item['label'] }}"
+                        class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-md hover:bg-slate-50 text-xs transition-colors cursor-pointer">
+                        <span class="flex items-center gap-2 text-slate-700 font-medium">
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: {{ $item['color'] }}"></span>
+                            <span>{{ $item['label'] }}</span>
+                        </span>
+                        <span class="font-bold text-slate-800">{{ $item['value'] }} <span class="text-slate-400 font-normal">({{ $item['percent'] }}%)</span></span>
+                    </button>
                     @endforeach
                 </div>
             </div>
@@ -138,16 +132,16 @@
                 </div>
                 <div class="divide-y divide-slate-100">
                     @foreach($liveEvents as $ev)
-                        <div class="p-4 flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors">
-                            <div class="min-w-0">
-                                <p class="font-semibold text-xs text-slate-900 truncate">{{ $ev['name'] }}</p>
-                                <p class="text-[11px] text-slate-500 truncate">{{ $ev['meta'] }}</p>
-                                <p class="text-[10px] font-mono text-slate-400 mt-0.5">{{ $ev['uid'] }} • {{ $ev['gate'] }} • {{ $ev['time'] }}</p>
-                            </div>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-semibold border shrink-0 {{ $ev['status'] === 'PRESENT' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : ($ev['status'] === 'LATE' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-purple-50 text-purple-700 border-purple-200') }}">
-                                {{ $ev['status'] === 'PRESENT' ? 'Hadir' : ($ev['status'] === 'LATE' ? 'Terlambat' : 'Tugas Luar') }}
-                            </span>
+                    <div class="p-4 flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors">
+                        <div class="min-w-0">
+                            <p class="font-semibold text-xs text-slate-900 truncate">{{ $ev['name'] }}</p>
+                            <p class="text-[11px] text-slate-500 truncate">{{ $ev['meta'] }}</p>
+                            <p class="text-[10px] font-mono text-slate-400 mt-0.5">{{ $ev['uid'] }} • {{ $ev['gate'] }} • {{ $ev['time'] }}</p>
                         </div>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-semibold border shrink-0 {{ $ev['status'] === 'PRESENT' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : ($ev['status'] === 'LATE' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-purple-50 text-purple-700 border-purple-200') }}">
+                            {{ $ev['status'] === 'PRESENT' ? 'Hadir' : ($ev['status'] === 'LATE' ? 'Terlambat' : 'Tugas Luar') }}
+                        </span>
+                    </div>
                     @endforeach
                 </div>
             </div>
@@ -160,18 +154,18 @@
                 </div>
                 <div class="p-4 space-y-3">
                     @foreach($devices as $dev)
-                        <div class="p-3 rounded-lg border border-slate-200/80 bg-slate-50/50 flex items-center justify-between gap-3">
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-2">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                                    <p class="font-semibold text-xs text-slate-800 truncate">{{ $dev['name'] }}</p>
-                                </div>
-                                <p class="text-[10px] font-mono text-slate-500 mt-0.5">{{ $dev['code'] }} • {{ $dev['type'] }}</p>
+                    <div class="p-3 rounded-lg border border-slate-200/80 bg-slate-50/50 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                <p class="font-semibold text-xs text-slate-800 truncate">{{ $dev['name'] }}</p>
                             </div>
-                            <span class="text-[10px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded shrink-0">
-                                {{ $dev['last_seen'] }}
-                            </span>
+                            <p class="text-[10px] font-mono text-slate-500 mt-0.5">{{ $dev['code'] }} • {{ $dev['type'] }}</p>
                         </div>
+                        <span class="text-[10px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded shrink-0">
+                            {{ $dev['last_seen'] }}
+                        </span>
+                    </div>
                     @endforeach
                 </div>
             </div>

@@ -161,4 +161,53 @@ class AbsensiUiTest extends TestCase
             ->assertStatus(200)
             ->assertSee('modal-sync-manual');
     }
+
+    public function test_subject_attendance_journal_and_parent_notification_pages_render(): void
+    {
+        $this->get('/mapel')
+            ->assertStatus(200)
+            ->assertDontSee('Lainnya')
+            ->assertSee('Daftar Mata Pelajaran &amp; Realisasi Pertemuan', false)
+            ->assertSee('Buka Pertemuan Hari Ini')
+            ->assertSee('MKB-RPL-01')
+            ->assertSee('Pemrograman Berorientasi Objek')
+            ->assertSee('Sebelumnya')
+            ->assertSee('Selanjutnya');
+
+        $this->get('/mapel/MKB-RPL-01')
+            ->assertStatus(200)
+            ->assertDontSee('Lainnya')
+            ->assertSee('Matriks Kehadiran Siswa (16 Rencana Tatap Muka)')
+            ->assertSee('Histori Tanggal Pertemuan')
+            ->assertSee('/mapel/MKB-RPL-01/pertemuan/1')
+            ->assertSee('/mapel/MKB-RPL-01/pertemuan/12')
+            ->assertSee('P1')
+            ->assertSee('P12');
+
+        $this->get('/mapel/MKB-RPL-01/pertemuan/12')
+            ->assertStatus(200)
+            ->assertDontSee('Lainnya')
+            ->assertSee('Pertemuan ke-12')
+            ->assertSee('Guru Sudah Tap Gerbang')
+            ->assertSee('Ambil Data Tap Gerbang Hari Ini')
+            ->assertSee('data-kpi-present', false)
+            ->assertSee('data-mapel-mobile', false)
+            ->assertSee('OTOMATIS ALPA (BELUM TAP)')
+            ->assertSee('Jurnal Pertemuan Mata Pelajaran')
+            ->assertSee('Sebelumnya')
+            ->assertSee('Selanjutnya');
+
+        $this->get('/notifikasi-wali')
+            ->assertStatus(200)
+            ->assertDontSee('Lainnya')
+            ->assertSee('Notifikasi Wali &amp; Pesan', false)
+            ->assertSee('+ Kirim Notifikasi Batch')
+            ->assertSee('WhatsApp Gateway Sekolah')
+            ->assertSee('Aplikasi Pesan &amp; Portal Wali Murid', false)
+            ->assertSee('modal-detail-pesan-wali')
+            ->assertSee('modal-preview-app-wali')
+            ->assertSee('modal-aturan-notifikasi')
+            ->assertSee('Sebelumnya')
+            ->assertSee('Selanjutnya');
+    }
 }

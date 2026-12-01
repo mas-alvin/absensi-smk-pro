@@ -10,12 +10,6 @@
             variant="list"
             title="Terminal Gate & Live Tap"
             description="Pemantauan kesehatan reader RFID tiap gerbang, deteksi duplikasi tap, serta input tap manual satpam."
-            :primaryAction="['label' => 'Tap Manual Satpam', 'modal' => 'modal-manual-tap']"
-            :secondaryActions="[
-                ['label' => 'Simulasikan Tap Kartu', 'sim' => true],
-                ['label' => 'Tambah Terminal Gate', 'modal' => 'modal-device-gate'],
-                ['label' => 'Kartu Pintar RFID', 'href' => route('rfid.kartu')],
-            ]"
         />
 
         <!-- Device Grid -->
@@ -43,12 +37,22 @@
 
         <!-- Live Event Feed -->
         <div class="bg-white rounded-lg border border-slate-200/90 shadow-2xs overflow-hidden">
-            <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+            <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                     <h3 class="font-bold text-slate-800 text-sm md:text-base">Stream Event Mentah (Immutable Log)</h3>
                     <p class="text-xs text-slate-500 mt-0.5">Event duplikat dalam rentang &lt; 15 detik otomatis ditolak oleh aturan idempotency &amp; debounce.</p>
                 </div>
-                <span class="text-[11px] font-mono text-slate-400">API: POST /api/v1/rfid/tap</span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-simulate-tap class="px-3 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors cursor-pointer">
+                        Simulasikan Tap Kartu
+                    </button>
+                    <button type="button" data-modal-open="modal-device-gate" class="px-3 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors cursor-pointer">
+                        + Terminal Gate
+                    </button>
+                    <button type="button" data-modal-open="modal-manual-tap" class="px-3.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer">
+                        + Tap Manual Satpam
+                    </button>
+                </div>
             </div>
 
             <div data-live-tap-feed class="divide-y divide-slate-100">

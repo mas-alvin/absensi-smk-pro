@@ -10,11 +10,6 @@
             variant="list"
             title="Presensi Guru & Staf"
             description="Evaluasi kehadiran dievaluasi terpisah per penugasan Kampus Putra dan Kampus Putri."
-            :primaryAction="['label' => 'Input / Koreksi Guru', 'modal' => 'modal-koreksi-guru']"
-            :secondaryActions="[
-                ['label' => 'Presensi Siswa', 'href' => route('presensi.siswa')],
-                ['label' => 'E-Perizinan & Tugas Luar', 'href' => route('izin.index')],
-            ]"
         />
 
         <!-- Highlight Rule Callout -->
@@ -62,6 +57,12 @@
                     <option value="OFFICIAL_DUTY">Tugas Luar</option>
                 </select>
             </x-slot:filters>
+
+            <x-slot:actions>
+                <button type="button" data-modal-open="modal-koreksi-guru" class="px-3.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer">
+                    + Input / Koreksi Guru
+                </button>
+            </x-slot:actions>
 
             <x-slot:head>
                 <tr>

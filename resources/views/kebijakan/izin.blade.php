@@ -10,10 +10,6 @@
             variant="list"
             title="E-Perizinan & Tugas Luar"
             description="Persetujuan izin sakit, izin keluarga, dispensasi lomba, serta tugas luar guru dan siswa."
-            :primaryAction="['label' => 'Ajukan Izin', 'modal' => 'modal-new-izin']"
-            :secondaryActions="[
-                ['label' => 'Aturan & Jam Masuk', 'href' => route('aturan.index')],
-            ]"
         />
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -55,6 +51,12 @@
                     <option value="DISPENSATION">Dispensasi Guru</option>
                 </select>
             </x-slot:filters>
+
+            <x-slot:actions>
+                <button type="button" data-modal-open="modal-new-izin" class="px-3.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer">
+                    + Ajukan Izin
+                </button>
+            </x-slot:actions>
 
             <x-slot:head>
                 <tr>

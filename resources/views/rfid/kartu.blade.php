@@ -10,10 +10,6 @@
             variant="list"
             title="Kartu Pintar RFID"
             description="Registrasi UID kartu fisik, pemblokiran kartu hilang, serta pemetaan pemilik dari Data Center."
-            :primaryAction="['label' => 'Daftarkan Kartu RFID', 'modal' => 'modal-bind-rfid']"
-            :secondaryActions="[
-                ['label' => 'Terminal Gate & Live Tap', 'href' => route('rfid.gate')],
-            ]"
         />
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -53,6 +49,12 @@
                     <option value="BLOCKED">Diblokir</option>
                 </select>
             </x-slot:filters>
+
+            <x-slot:actions>
+                <button type="button" data-modal-open="modal-bind-rfid" class="px-3.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer">
+                    + Daftarkan Kartu RFID
+                </button>
+            </x-slot:actions>
 
             <x-slot:head>
                 <tr>

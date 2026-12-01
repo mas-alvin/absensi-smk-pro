@@ -10,10 +10,6 @@
             variant="list"
             title="Aturan & Jam Masuk"
             description="Pengaturan batas terlambat, toleransi keterlambatan, cutoff alpa, dan pengecualian hari libur akademik."
-            :primaryAction="['label' => 'Tambah Kebijakan Jam', 'modal' => 'modal-aturan-jam']"
-            :secondaryActions="[
-                ['label' => 'E-Perizinan & Tugas Luar', 'href' => route('izin.index')],
-            ]"
         />
 
         <!-- Rules Interactive DataTable -->
@@ -25,6 +21,12 @@
                      :perPage="5"
                      defaultSort="code"
                      exportFilename="aturan-jam-masuk-absensi.csv">
+            <x-slot:actions>
+                <button type="button" data-modal-open="modal-aturan-jam" class="px-3.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer">
+                    + Tambah Kebijakan Jam
+                </button>
+            </x-slot:actions>
+
             <x-slot:head>
                 <tr>
                     <th data-dt-sort="code" class="px-5 py-3 cursor-pointer hover:bg-slate-100/70">

@@ -10,11 +10,6 @@
             variant="list"
             title="Presensi Siswa"
             description="Evaluasi tap masuk pertama, tap keluar terakhir, aturan batas waktu, dan integrasi izin resmi siswa per kampus."
-            :primaryAction="['label' => 'Koreksi Status Piket', 'modal' => 'modal-manual-rekap']"
-            :secondaryActions="[
-                ['label' => 'Absen Anak Kos & Asrama', 'modal' => 'modal-absen-kos'],
-                ['label' => 'Presensi Guru & Staf', 'href' => route('presensi.guru')],
-            ]"
         />
 
         <!-- 4 KPI Cards -->
@@ -71,6 +66,15 @@
                     <option value="UNCONFIRMED">Belum Tap</option>
                 </select>
             </x-slot:filters>
+
+            <x-slot:actions>
+                <button type="button" data-modal-open="modal-absen-kos" class="px-3 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors cursor-pointer">
+                    Absen Anak Kos &amp; Asrama
+                </button>
+                <button type="button" data-modal-open="modal-manual-rekap" class="px-3.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer">
+                    + Koreksi Status Piket
+                </button>
+            </x-slot:actions>
 
             <x-slot:head>
                 <tr>

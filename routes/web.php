@@ -13,6 +13,9 @@ Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 // Presensi Harian (Siswa & Guru Multi-Lokasi)
 Route::get('/siswa', [PresensiController::class, 'siswa'])->name('presensi.siswa');
 Route::get('/guru', [PresensiController::class, 'guru'])->name('presensi.guru');
+Route::get('/mapel', [PresensiController::class, 'mapel'])->name('presensi.mapel');
+Route::get('/mapel/{code}', [PresensiController::class, 'mapelShow'])->name('presensi.mapel.show');
+Route::get('/mapel/{code}/pertemuan/{meeting}', [PresensiController::class, 'mapelMeeting'])->name('presensi.mapel.meeting');
 
 // Perangkat Gate & Kartu RFID
 Route::prefix('rfid')->name('rfid.')->group(function () {
@@ -23,6 +26,7 @@ Route::prefix('rfid')->name('rfid.')->group(function () {
 // Perizinan & Aturan Kehadiran
 Route::get('/perizinan', [KebijakanController::class, 'izin'])->name('izin.index');
 Route::get('/aturan', [KebijakanController::class, 'aturan'])->name('aturan.index');
+Route::get('/notifikasi-wali', [KebijakanController::class, 'notifikasi'])->name('notifikasi.index');
 
 // Audit, Integrasi API & Pengaturan
 Route::get('/audit', [SistemController::class, 'audit'])->name('audit.index');

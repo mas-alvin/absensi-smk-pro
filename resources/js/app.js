@@ -181,12 +181,15 @@ function initModals() {
                 const nameVal = openBtn.getAttribute('data-row-name');
                 const metaVal = openBtn.getAttribute('data-row-meta');
                 const actionVal = openBtn.getAttribute('data-row-action');
+                const messageVal = openBtn.getAttribute('data-row-message');
                 const nameTarget = modal.querySelector('[data-modal-name]');
                 const metaTarget = modal.querySelector('[data-modal-meta]');
                 const actionTarget = modal.querySelector('[data-modal-action]');
+                const messageTarget = modal.querySelector('[data-modal-message]');
                 if (nameTarget && nameVal) nameTarget.textContent = nameVal;
                 if (metaTarget && metaVal) metaTarget.textContent = metaVal;
                 if (actionTarget && actionVal) actionTarget.textContent = actionVal;
+                if (messageTarget && messageVal) messageTarget.textContent = messageVal;
                 modal.classList.remove('hidden');
             }
             return;
@@ -232,6 +235,9 @@ function badgeStatus(status) {
         VALID: { label: 'Valid', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
         REVIEW: { label: 'Perlu Review', cls: 'bg-amber-50 text-amber-700 border-amber-200' },
         MAINTENANCE: { label: 'Maintenance', cls: 'bg-amber-50 text-amber-700 border-amber-200' },
+        DELIVERED: { label: 'Terkirim', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+        READ: { label: 'Dibaca Wali', cls: 'bg-blue-50 text-blue-700 border-blue-200' },
+        QUEUED: { label: 'Antrean', cls: 'bg-amber-50 text-amber-700 border-amber-200' },
     };
     const item = map[status] || { label: status, cls: 'bg-slate-100 text-slate-700 border-slate-200' };
     return `<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold border ${item.cls}">${escapeHtml(item.label)}</span>`;
@@ -383,6 +389,83 @@ const rowRenderers = {
                         class="text-emerald-600 hover:text-emerald-700 font-semibold text-xs cursor-pointer">
                     Edit
                 </button>
+            </td>
+        </tr>`;
+    },
+    notifikasi(row) {
+        const chCls = row.channel === 'WhatsApp'
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : 'bg-indigo-50 text-indigo-700 border-indigo-200';
+        return `<tr class="hover:bg-slate-50/70 transition-colors">
+            <td class="px-5 py-3">
+                <div class="font-semibold text-slate-800">${escapeHtml(row.student_name)}</div>
+                <div class="text-[11px] text-slate-400">${escapeHtml(row.class_name)} • ${escapeHtml(row.sent_at)}</div>
+            </td>
+            <td class="px-5 py-3">
+                <div class="font-medium text-slate-800">${escapeHtml(row.parent_name)}</div>
+                <div class="text-[11px] text-slate-400 font-mono">${escapeHtml(row.parent_contact)}</div>
+            </td>
+            <td class="px-5 py-3">${badgeStatus(row.event_type)}</td>
+            <td class="px-5 py-3">
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold border ${chCls}">${escapeHtml(row.channel)}</span>
+            </td>
+            <td class="px-5 py-3 max-w-xs">
+                <p class="text-[11px] text-slate-600 truncate">${escapeHtml(row.message_preview)}</p>
+            </td>
+            <td class="px-5 py-3">${badgeStatus(row.status)}</td>
+            <td class="px-5 py-3 text-right whitespace-nowrap">
+                <button type="button"
+                        data-modal-open="modal-detail-pesan-wali"
+                        data-row-name="${escapeHtml(row.student_name)} (${escapeHtml(row.parent_name)})"
+                        data-row-meta="${escapeHtml(row.channel)} • ${escapeHtml(row.parent_contact)} • ${escapeHtml(row.sent_at)}"
+                        data-row-message="${escapeHtml(row.message_preview)}"
+                        class="text-emerald-600 hover:text-emerald-700 font-semibold text-xs cursor-pointer">
+                    Lihat / Kirim Ulang
+                </button>
+            </td>
+        </tr>`;
+    },
+    mapelList(row) {
+        const pct = Math.min(100, Math.round((Number(row.realized_tm || 0) / Math.max(1, Number(row.target_tm || 16))) * 100));
+        const tapOk = String(row.teacher_gate_status || '').toLowerCase().includes('sudah');
+        const tapCls = tapOk ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-purple-50 text-purple-700 border-purple-200';
+        const targetHref = `/mapel/${encodeURIComponent(row.code)}`;
+        return `<tr class="hover:bg-slate-50/70 transition-colors">
+            <td class="px-5 py-3">
+                <a href="${targetHref}" class="font-bold text-emerald-700 hover:text-emerald-800 hover:underline block">${escapeHtml(row.code)} — ${escapeHtml(row.name)}</a>
+                <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(row.jp)} • ${escapeHtml(row.schedule_time)}</div>
+            </td>
+            <td class="px-5 py-3">
+                <div class="font-semibold text-slate-800">${escapeHtml(row.class_name)}</div>
+                <div class="text-[11px] text-slate-400">${escapeHtml(row.room)}</div>
+            </td>
+            <td class="px-5 py-3">
+                <div class="text-slate-700 font-medium">${escapeHtml(row.major)}</div>
+                <div class="mt-0.5">${campusBadge(row.campus)}</div>
+            </td>
+            <td class="px-5 py-3">
+                <div class="font-medium text-slate-800">${escapeHtml(row.teacher)}</div>
+                <span class="inline-flex items-center px-1.5 py-0.5 mt-0.5 rounded text-[10px] font-semibold border ${tapCls}">${escapeHtml(row.teacher_gate_status)}</span>
+            </td>
+            <td class="px-5 py-3 text-center">
+                <span class="inline-flex items-center justify-center px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono font-bold text-xs">${escapeHtml(row.target_tm)}</span>
+            </td>
+            <td class="px-5 py-3 min-w-[140px]">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-slate-700 mb-1">
+                    <span>${escapeHtml(row.realized_tm)} TM</span>
+                    <span class="text-emerald-700">${pct}%</span>
+                </div>
+                <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                    <div class="bg-emerald-500 h-full rounded-full" style="width: ${pct}%"></div>
+                </div>
+            </td>
+            <td class="px-5 py-3 text-center">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-semibold text-xs">${escapeHtml(row.students_count)}</span>
+            </td>
+            <td class="px-5 py-3 text-right whitespace-nowrap">
+                <a href="${targetHref}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold shadow-2xs transition-colors">
+                    Buka Matriks →
+                </a>
             </td>
         </tr>`;
     }
@@ -704,6 +787,251 @@ function initGateSimulator() {
     });
 }
 
+function initSubjectAttendance() {
+    const root = document.getElementById('subject-attendance-root');
+    if (!root) return;
+
+    const rawScript = root.querySelector('script[data-mapel-students]');
+    if (!rawScript) return;
+
+    let students = [];
+    try {
+        students = JSON.parse(rawScript.textContent || '[]');
+    } catch {
+        students = [];
+    }
+
+    const tbody = root.querySelector('[data-mapel-tbody]');
+    const mobileList = root.querySelector('[data-mapel-mobile]');
+    const searchInput = root.querySelector('[data-mapel-search]');
+    const filterSelect = root.querySelector('[data-mapel-filter]');
+    const scheduleSelect = root.querySelector('[data-mapel-schedule]');
+    const syncTimestamp = root.querySelector('[data-sync-timestamp]');
+    const kpiPresent = root.querySelector('[data-kpi-present]');
+    const kpiLate = root.querySelector('[data-kpi-late]');
+    const kpiExcused = root.querySelector('[data-kpi-excused]');
+    const kpiAbsent = root.querySelector('[data-kpi-absent]');
+    const summaryEl = root.querySelector('[data-mapel-summary]');
+    const prevBtn = root.querySelector('[data-mapel-prev]');
+    const nextBtn = root.querySelector('[data-mapel-next]');
+
+    let searchQuery = '';
+    let filterStatus = 'all';
+    let currentPage = 1;
+    const perPage = 5;
+
+    const updateKpis = () => {
+        const present = students.filter((s) => s.mapel_status === 'PRESENT').length;
+        const late = students.filter((s) => s.mapel_status === 'LATE').length;
+        const excused = students.filter((s) => ['SICK', 'LEAVE', 'OFFICIAL_DUTY'].includes(s.mapel_status)).length;
+        const absent = students.filter((s) => s.mapel_status === 'ABSENT').length;
+        if (kpiPresent) kpiPresent.textContent = String(present);
+        if (kpiLate) kpiLate.textContent = String(late);
+        if (kpiExcused) kpiExcused.textContent = String(excused);
+        if (kpiAbsent) kpiAbsent.textContent = String(absent);
+    };
+
+    const renderRows = () => {
+        if (!tbody) return;
+        const filtered = students
+            .map((s, idx) => ({ ...s, _idx: idx }))
+            .filter((s) => {
+                if (filterStatus !== 'all' && s.mapel_status !== filterStatus) return false;
+                if (searchQuery.trim() !== '') {
+                    const q = searchQuery.trim().toLowerCase();
+                    return s.name.toLowerCase().includes(q) || s.nis.toLowerCase().includes(q);
+                }
+                return true;
+            });
+
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / perPage));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const startIdx = (currentPage - 1) * perPage;
+        const pageItems = filtered.slice(startIdx, startIdx + perPage);
+
+        if (summaryEl) {
+            summaryEl.textContent = total === 0
+                ? 'Tidak ada siswa sesuai filter.'
+                : `Menampilkan ${startIdx + 1}-${Math.min(startIdx + perPage, total)} dari ${total} siswa (Hal ${currentPage}/${totalPages}).`;
+        }
+        if (prevBtn) prevBtn.disabled = currentPage <= 1;
+        if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+
+        const statusOptions = (selected) => `
+            <option value="PRESENT" ${selected === 'PRESENT' ? 'selected' : ''}>Hadir</option>
+            <option value="LATE" ${selected === 'LATE' ? 'selected' : ''}>Terlambat</option>
+            <option value="SICK" ${selected === 'SICK' ? 'selected' : ''}>Sakit</option>
+            <option value="LEAVE" ${selected === 'LEAVE' ? 'selected' : ''}>Izin</option>
+            <option value="OFFICIAL_DUTY" ${selected === 'OFFICIAL_DUTY' ? 'selected' : ''}>Tugas Luar</option>
+            <option value="ABSENT" ${selected === 'ABSENT' ? 'selected' : ''}>Alpa</option>
+        `;
+
+        if (tbody) {
+            tbody.innerHTML = pageItems.map((s, pageIdx) => `
+                <tr class="hover:bg-slate-50/70 transition-colors">
+                    <td class="px-4 py-3 font-mono text-slate-400 text-xs">${startIdx + pageIdx + 1}</td>
+                    <td class="px-4 py-3 font-mono text-xs text-slate-700">${escapeHtml(s.nis)}</td>
+                    <td class="px-4 py-3">
+                        <div class="font-semibold text-slate-800">${escapeHtml(s.name)}</div>
+                        <div class="mt-0.5 flex items-center gap-1.5">${residenceBadge(s.residence_type || 'Reguler')}</div>
+                    </td>
+                    <td class="px-4 py-3 text-center font-semibold text-slate-700">${escapeHtml(s.gender || 'L')}</td>
+                    <td class="px-4 py-3">
+                        <div class="font-mono text-xs ${s.gate_tap_in === '-' ? 'text-rose-500 font-semibold' : 'text-emerald-700 font-semibold'}">${escapeHtml(s.gate_tap_in === '-' ? 'Belum Tap' : s.gate_tap_in + ' WIB')}</div>
+                        <div class="text-[10px] text-slate-400">${escapeHtml(s.gate_name)}</div>
+                    </td>
+                    <td class="px-4 py-3">
+                        <div class="flex items-center gap-2">
+                            <select data-mapel-select-idx="${s._idx}"
+                                    class="bg-white border border-slate-200 rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+                                ${statusOptions(s.mapel_status)}
+                            </select>
+                            ${badgeStatus(s.mapel_status)}
+                        </div>
+                    </td>
+                    <td class="px-4 py-3 min-w-[180px]">
+                        <input type="text"
+                               data-mapel-note-idx="${s._idx}"
+                               value="${escapeHtml(s.note || '')}"
+                               placeholder="Beri keterangan..."
+                               class="w-full bg-slate-50 border border-slate-200 rounded-md px-2.5 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500" />
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        if (mobileList) {
+            mobileList.innerHTML = pageItems.map((s, pageIdx) => `
+                <div class="p-4 space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-[11px] font-mono text-slate-400">#${startIdx + pageIdx + 1}</span>
+                                <p class="font-semibold text-slate-900 text-xs">${escapeHtml(s.name)}</p>
+                            </div>
+                            <p class="text-[11px] text-slate-500 font-mono mt-0.5">${escapeHtml(s.nis)} • ${escapeHtml(s.gender || 'L')}</p>
+                        </div>
+                        <div class="flex flex-col items-end gap-1 shrink-0">
+                            ${badgeStatus(s.mapel_status)}
+                            ${residenceBadge(s.residence_type || 'Reguler')}
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] bg-slate-50 border border-slate-200/80 rounded-md px-2.5 py-1.5">
+                        <span class="text-slate-500">Tap Gerbang:</span>
+                        <span class="font-mono font-semibold ${s.gate_tap_in === '-' ? 'text-rose-600' : 'text-emerald-700'}">${escapeHtml(s.gate_tap_in === '-' ? 'Belum Tap' : s.gate_tap_in + ' WIB')}</span>
+                    </div>
+                    <div class="grid grid-cols-1 gap-2">
+                        <select data-mapel-select-idx="${s._idx}"
+                                class="w-full bg-white border border-slate-200 rounded-md px-3 py-2 text-xs font-medium text-slate-700 focus:outline-hidden focus:ring-2 focus:ring-emerald-500">
+                            ${statusOptions(s.mapel_status)}
+                        </select>
+                        <input type="text"
+                               data-mapel-note-idx="${s._idx}"
+                               value="${escapeHtml(s.note || '')}"
+                               placeholder="Beri keterangan..."
+                               class="w-full bg-slate-50 border border-slate-200 rounded-md px-3 py-2 text-xs text-slate-700 placeholder:text-slate-400 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500" />
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        updateKpis();
+    };
+
+    const syncFromGate = (notify = false) => {
+        students.forEach((s) => {
+            if (s.gate_status === 'UNCONFIRMED') {
+                s.mapel_status = 'ABSENT';
+                s.source = 'Otomatis Alpa (Belum Tap)';
+            } else if (s.gate_status === 'SICK') {
+                s.mapel_status = 'SICK';
+                s.source = 'Auto-Rule E-Perizinan';
+            } else if (s.gate_status === 'LATE') {
+                s.mapel_status = 'LATE';
+                s.source = 'Sinkron Tap Gerbang';
+            } else {
+                s.mapel_status = 'PRESENT';
+                s.source = 'Sinkron Tap Gerbang';
+            }
+        });
+
+        const now = new Date().toTimeString().slice(0, 8);
+        if (syncTimestamp) {
+            syncTimestamp.textContent = `Sinkron gerbang: ${now} WIB`;
+        }
+        renderRows();
+
+        if (notify) {
+            const absentCount = students.filter((s) => s.mapel_status === 'ABSENT').length;
+            showToast(`Riwayat tap gerbang hari ini berhasil diambil (${absentCount} belum tap otomatis Alpa).`);
+        }
+    };
+
+    root.addEventListener('change', (e) => {
+        const select = e.target.closest('[data-mapel-select-idx]');
+        if (!select) return;
+        const idx = Number(select.getAttribute('data-mapel-select-idx'));
+        if (!Number.isNaN(idx) && students[idx]) {
+            students[idx].mapel_status = select.value;
+            students[idx].source = 'Validasi Manual Guru';
+            renderRows();
+        }
+    });
+
+    root.addEventListener('input', (e) => {
+        const noteInput = e.target.closest('[data-mapel-note-idx]');
+        if (!noteInput) return;
+        const idx = Number(noteInput.getAttribute('data-mapel-note-idx'));
+        if (!Number.isNaN(idx) && students[idx]) {
+            students[idx].note = noteInput.value;
+        }
+    });
+
+    searchInput?.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        currentPage = 1;
+        renderRows();
+    });
+
+    filterSelect?.addEventListener('change', (e) => {
+        filterStatus = e.target.value;
+        currentPage = 1;
+        renderRows();
+    });
+
+    prevBtn?.addEventListener('click', () => {
+        if (currentPage > 1) {
+            currentPage--;
+            renderRows();
+        }
+    });
+
+    nextBtn?.addEventListener('click', () => {
+        currentPage++;
+        renderRows();
+    });
+
+    scheduleSelect?.addEventListener('change', () => {
+        syncFromGate(true);
+    });
+
+    root.addEventListener('click', (e) => {
+        if (e.target.closest('[data-sync-gate-btn], [data-action="sync-gate"]')) {
+            syncFromGate(true);
+            return;
+        }
+        if (e.target.closest('[data-save-journal-btn], [data-action="save-journal"]')) {
+            const hadir = students.filter((s) => s.mapel_status === 'PRESENT').length;
+            const telat = students.filter((s) => s.mapel_status === 'LATE').length;
+            const alpa = students.filter((s) => s.mapel_status === 'ABSENT').length;
+            showToast(`Jurnal & absensi mapel tersimpan (${hadir} Hadir, ${telat} Terlambat, ${alpa} Alpa).`);
+        }
+    });
+
+    syncFromGate(false);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initSidebar();
     initDropdowns();
@@ -712,4 +1040,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initDataTables();
     initDashboardCharts();
     initGateSimulator();
+    initSubjectAttendance();
 });

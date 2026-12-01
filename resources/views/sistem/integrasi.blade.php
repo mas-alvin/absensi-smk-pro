@@ -10,11 +10,17 @@
             variant="list"
             title="Sinkronisasi & API"
             description="Koneksi REST API dan sinkronisasi data antara SMK Absensi, SMK Data Center, dan SMK Akademik."
-            :primaryAction="['label' => 'Sinkronisasi Manual', 'modal' => 'modal-sync-manual']"
-            :secondaryActions="[
-                ['label' => 'Audit Log & Koreksi', 'href' => route('audit.index')],
-            ]"
         />
+
+        <div class="bg-white rounded-lg border border-slate-200/90 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <h2 class="font-bold text-slate-800 text-sm">Status Koneksi Layanan Terhubung</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Jalankan sinkronisasi manual kapan saja untuk memperbarui data master dan rekap batch.</p>
+            </div>
+            <button type="button" data-modal-open="modal-sync-manual" class="px-3.5 py-2 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer shrink-0 self-start sm:self-auto">
+                Sinkronisasi Manual
+            </button>
+        </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             @foreach($connections as $conn)
